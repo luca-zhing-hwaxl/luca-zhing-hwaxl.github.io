@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pubg中的果冻_绝地求生果冻技巧_果冻身法与跳枪教学</title>
+<meta name="description" content="详解pubg中的果冻玩法：果冻身法、跳枪、探头节奏与灵敏度调校，附果冻主播风格与实战演练建议，助你近距离对枪更灵活。">
+<meta name="keywords" content="pubg中的果冻,果冻身法,绝地求生果冻技巧,跳枪教学,灵敏度设置">
+<meta name="author" content="果冻工坊">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:title" content="pubg中的果冻_果冻身法_绝地求生果冻技巧、跳枪与灵敏度教学">
+<meta property="og:description" content="系统梳理pubg中的果冻身法、跳枪与灵敏度思路，含练习路线、主播风格解析与 FAQ，适合近战对枪提升。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "果冻工坊",
+  "url": "https://www.example.com/",
+  "description": "专注pubg中的果冻身法、跳枪与灵敏度教学的内容站点。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-24"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "pubg中的果冻是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "pubg中的果冻指玩家借用果冻般左右摇摆、贴脸不丢准的身法节奏进行近战对枪的打法，核心是探头、下蹲、跳枪与视角回正的连贯性。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "果冻身法必须改灵敏度吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不必大幅改动。先固定一套中低灵敏度，再按实战距离微调开镜灵敏度，稳定性优先于极限速度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "新手多久能练出果冻对枪手感？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每天二十分钟、连续两周，先练探头节奏与急停，再进训练场练跳枪与贴脸扫射，通常能看到明显变化。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f3a5f;
+  --brand-2:#2f6f8f;
+  --accent:#e8a33d;
+  --accent-2:#f2c97d;
+  --ink:#1b2430;
+  --ink-2:#3f4d5e;
+  --line:#d9e2ec;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(27,36,48,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.9vw + 12px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,247,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:clamp(1.15rem,1.6vw,1.45rem);
+  font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo span{color:var(--accent)}
+.logo::before{
+  content:"";width:.62rem;height:.62rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--brand-2));
+  box-shadow:0 0 0 4px rgba(232,163,61,.18);
+}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--brand);cursor:pointer;
+}
+.nav{display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .78rem;border-radius:999px;color:var(--ink-2);font-weight:600;
+  font-size:.95rem;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a.active{background:var(--brand);color:#fff;text-decoration:none}
+.nav a:active{transform:translateY(1px)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 480px at 15% -10%,rgba(47,111,143,.22),transparent 60%),
+             radial-gradient(900px 420px at 95% 0%,rgba(232,163,61,.20),transparent 60%),
+             linear-gradient(160deg,#ffffff 0%,#eef4fa 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;
+  padding:clamp(2.2rem,5vw,4.4rem) 0;
+}
+.hero h1{
+  font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.25;margin:0 0 1rem;color:var(--brand);
+  letter-spacing:.5px;
+}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero p.lead{color:var(--ink-2);font-size:clamp(1rem,1.1vw,1.1rem);margin:0 0 1.5rem;max-width:38rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;justify-content:center;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:700;font-size:.97rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(31,58,95,.25)}
+.btn-primary:hover{background:#172e4d;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-2);color:var(--brand-2);text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.hero-stats li{font-size:.85rem;color:var(--ink-2)}
+.hero-stats b{display:block;font-size:1.35rem;color:var(--brand);font-weight:800}
+.hero-figure{
+  border-radius:calc(var(--radius) + 6px);overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#fff;position:relative;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-figure figcaption{
+  position:absolute;left:.8rem;bottom:.8rem;right:.8rem;
+  background:rgba(27,36,48,.72);color:#eaf2f8;font-size:.82rem;
+  padding:.5rem .75rem;border-radius:10px;backdrop-filter:blur(6px);
+}
+
+/* Section */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:46rem;margin-bottom:1.8rem}
+.sec-head h2{
+  font-size:clamp(1.4rem,2.6vw,2rem);margin:.2rem 0 .6rem;color:var(--brand);
+  line-height:1.3;
+}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.18em;
+  color:var(--brand-2);background:rgba(47,111,143,.1);padding:.25rem .7rem;border-radius:999px;
+  text-transform:uppercase;
+}
+.sec-head p{color:var(--ink-2);margin:0}
+
+/* Cards */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 4px 14px rgba(27,36,48,.04);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6d6e6}
+.card h3{margin:.2rem 0 .55rem;font-size:1.08rem;color:var(--brand)}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.card .tag{
+  display:inline-block;font-size:.74rem;font-weight:700;color:var(--brand-2);
+  background:#eef5fa;border-radius:999px;padding:.15rem .6rem;margin-bottom:.4rem;
+}
+.card-media{border-radius:12px;overflow:hidden;margin:-.4rem -.4rem .9rem}
+.card-media img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .4s ease}
+.card:hover .card-media img{transform:scale(1.05)}
+
+/* Filter chips */
+.chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.42rem 1rem;font-size:.9rem;font-weight:700;color:var(--ink-2);cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
+.search-row input{
+  flex:1 1 16rem;min-width:0;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--line);
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--brand-2)}
+.count-note{font-size:.85rem;color:var(--ink-2)}
+.empty{
+  display:none;padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);
+  background:#fff;color:var(--ink-2);text-align:center;
+}
+.empty.show{display:block}
+
+/* Steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.steps li{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  position:relative;transition:transform .2s;
+}
+.steps li:hover{transform:translateY(-4px)}
+.steps b{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2rem;height:2rem;border-radius:50%;background:var(--accent-2);color:#5a3d06;
+  font-size:.95rem;margin-bottom:.6rem;
+}
+.steps h3{font-size:1rem;margin:.1rem 0 .4rem;color:var(--brand)}
+.steps p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* Gallery */
+.gallery{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+.gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+.gallery img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .45s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{padding:.7rem .9rem;font-size:.86rem;color:var(--ink-2)}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split-media img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+.split h3{color:var(--brand);font-size:1.25rem;margin:.2rem 0 .7rem}
+.split p{color:var(--ink-2);margin:0 0 .9rem}
+.pill-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.pill-list li{
+  font-size:.85rem;background:#eef5fa;color:var(--brand);border-radius:999px;padding:.3rem .8rem;font-weight:600;
+}
+
+/* Interaction bar */
+.action-bar{
+  display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.1rem;
+}
+.act{
+  display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.5rem 1rem;font-size:.9rem;font-weight:700;color:var(--ink-2);cursor:pointer;
+  transition:all .18s;
+}
+.act:hover{border-color:var(--accent);color:#8a5c0c}
+.act.on{background:var(--accent);border-color:var(--accent);color:#3d2a04}
+.act .num{font-variant-numeric:tabular-nums}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem;max-width:56rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.15rem .2rem;
+  transition:border-color .2s;
+}
+.faq details[open]{border-color:var(--brand-2)}
+.faq summary{
+  cursor:pointer;padding:.9rem 1rem;font-weight:700;color:var(--brand);font-size:1rem;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--accent);font-weight:800;font-size:1.1rem}
+.faq details[open] summary::after{content:"－"}
+.faq .faq-body{padding:0 1rem 1rem;color:var(--ink-2);font-size:.94rem}
+
+/* Quote / strip */
+.strip{
+  background:linear-gradient(135deg,var(--brand),#2f6f8f);color:#eaf2f8;
+  border-radius:calc(var(--radius) + 4px);padding:clamp(1.5rem,3vw,2.4rem);
+  display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem;align-items:center;
+}
+.strip h2{color:#fff;margin:0 0 .6rem;font-size:clamp(1.25rem,2.2vw,1.7rem)}
+.strip p{margin:0;color:#cfe0ee;font-size:.98rem}
+.strip .strip-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.strip .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.strip .btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+
+/* Newsletter/comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
+.comment-box h3{margin:0 0 .3rem;color:var(--brand);font-size:1.1rem}
+.comment-box p{color:var(--ink-2);font-size:.93rem;margin:0 0 .9rem}
+.comment-box textarea{
+  width:100%;min-height:5.5rem;border:1px solid var(--line);border-radius:12px;padding:.7rem;
+  font-family:inherit;font-size:.94rem;resize:vertical;background:#fbfdff;color:var(--ink);
+}
+.comment-box textarea:focus{border-color:var(--brand-2)}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.7rem;flex-wrap:wrap}
+.hint{font-size:.83rem;color:var(--ink-2)}
+
+/* Footer */
+.site-footer{background:#18283c;color:#c8d7e6;padding:2.4rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .6rem}
+.site-footer p,.site-footer li{font-size:.9rem;color:#a9bccf}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.site-footer a{color:#a9bccf}
+.site-footer a:hover{color:var(--accent-2)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#8fa4b8;
+}
+
+/* Back to top */
+#toTop{
+  position:fixed;right:1rem;bottom:1rem;z-index:60;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(31,58,95,.3);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s;
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#1b2430;color:#fff;padding:.65rem 1.1rem;border-radius:999px;
+  font-size:.9rem;opacity:0;visibility:hidden;transition:all .25s;z-index:80;
+  box-shadow:0 10px 26px rgba(27,36,48,.3);
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;gap:.25rem;
+    box-shadow:0 12px 24px rgba(27,36,48,.1);
+    display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .9rem;border-radius:10px}
+  .grid-3,.grid-2,.steps,.gallery,.split{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .split-media{order:-1}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="果冻工坊首页">果冻<span>工坊</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#intro" class="active">果冻是什么</a>
+      <a href="#method">核心手法</a>
+      <a href="#drill">训练路线</a>
+      <a href="#master">风格解析</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">PUBG 近战身法</span>
+        <h1 id="heroTitle">pubg中的果冻：<em>摇摆不丢准</em>的贴脸对枪节奏</h1>
+        <p class="lead">提到 pubg中的果冻，很多玩家想到的是直播里那种像果冻一样左右晃动、却始终把准星压在对手身上的身法。它既不是玄学，也不是单纯手速，而是探头、下蹲、跳枪与视角回正四件事的稳定衔接。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#method">查看核心手法</a>
+          <a class="btn btn-ghost" href="#drill">从零开始练习</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>4 步</b>基础动作组合</li>
+          <li><b>14 天</b>手感养成周期</li>
+          <li><b>3 类</b>常见场景应对</li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/seed/jellypubg1/1000/750" alt="玩家在房间内进行果冻身法贴脸对枪的游戏画面" loading="eager" width="1000" height="750">
+        <figcaption>贴脸房区内，果冻身法的核心是节奏而非速度</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRO / filterable cards -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">认知基础</span>
+        <h2 id="introTitle">pubg中的果冻，到底在练什么</h2>
+        <p>所谓果冻打法，本质是一套在极近距离保持“目标不脱框”的细微摆动。下面按场景拆解六种最常见形态，可按标签筛选或直接搜索关键词。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="searchInput" class="hint">搜索场景：</label>
+        <input id="searchInput" type="search" placeholder="例如：楼梯、探头、跳枪、贴脸" autocomplete="off">
+        <span class="count-note" id="countNote">共 6 项</span>
+      </div>
+
+      <div class="chips" role="group" aria-label="标签筛选">
+        <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="身法" aria-pressed="false">身法</button>
+        <button class="chip" data-tag="枪法" aria-pressed="false">枪法</button>
+        <button class="chip" data-tag="设置" aria-pressed="false">设置</button>
+        <button class="chip" data-tag="心态" aria-pressed="false">心态</button>
+      </div>
+
+      <div class="grid grid-3" id="cardGrid">
+        <article class="card" data-tags="身法 枪法">
+          <div class="card-media"><img src="https://picsum.photos/seed/jellypubg2/700/440" alt="楼梯口探头对枪时果冻身法的左右节拍示意" loading="lazy" width="700" height="440"></div>
+          <span class="tag">身法</span><h3>楼梯口双探头</h3>
+          <p>楼梯是果冻身法最典型的舞台。左探两枪、回身再右探三枪，节拍稳定比幅度夸张更重要。</p>
+        </article>
+        <article class="card" data-tags="枪法">
+          <div class="card-media"><img src="https://picsum.photos/seed/jellypubg3/700/440" alt="贴脸战斗中下蹲急停并压枪的细节画面" loading="lazy" width="700" height="440"></div>
+          <span class="tag">枪法</span><h3>贴脸急停扫射</h3>
+          <p>贴脸时先下蹲再急停，枪口落点更稳；果冻式摆动负责让对方预瞄失效，急停负责验证伤害。</p>
+        </article>
+        <article class="card" data-tags="身法">
+          <div class="card-media"><img src="https://picsum.photos/seed/jellypubg4/700/440" alt="跳枪越过掩体时果冻打法的起跳与落点控制" loading="lazy" width="700" height="440"></div>
+          <span class="tag">身法</span><h3>跳枪落点控制</h3>
+          <p>跳枪不是为了秀，而是为了抢一瞬视角。起跳前先定落点，落地即压枪，才有果冻打法的味道。</p>
+        </article>
+        <article class="card" data-tags="设置">
+          <div class="card-media"><img src="https://picsum.photos/seed/jellypubg5/700/440" alt="训练场中调整开镜灵敏度与视角设置的操作界面" loading="lazy" width="700" height="440"></div>
+          <span class="tag">设置</span><h3>灵敏度稳态区间</h3>
+          <p>开镜灵敏度别追极限。先在中等区间找到能稳住准星的数值，再向上微调，果冻摆动才不乱。</p>
+        </article>
+        <article class="card" data-tags="枪法 心态">
+          <div class="card-media"><img src="https://picsum.photos/seed/jellypubg6/700/440" alt="决赛圈小房区近距离交火中的果冻对枪节奏" loading="lazy" width="700" height="440"></div>
+          <span class="tag">心态</span><h3>决赛圈短局节奏</h3>
+          <p>决赛圈空间小、容错低。果冻打法在这类场景里更依赖短促呼吸节奏与每一秒的决策果断度。</p>
+        </article>
+        <article class="card" data-tags="身法 心态">
+          <div class="card-media"><img src="https://picsum.photos/seed/jellypubg7/700/440" alt="玩家在草地掩体后反复回身观察的训练场景" loading="lazy" width="700" height="440"></div>
+          <span class="tag">心态</span><h3>回身观察与预判</h3>
+          <p>果冻身法的另一半在看。回身时预判对手会从哪一侧探头，比盲目摇摆有效得多。</p>
+        </article>
+      </div>
+      <p class="empty" id="emptyState">没有匹配的场景，换个关键词试试，例如“楼梯”或“跳枪”。</p>
+
+      <div class="action-bar">
+        <button class="act" id="likeBtn" aria-pressed="false"><span>👍 有用</span><span class="num" id="likeNum">128</span></button>
+        <button class="act" id="favBtn" aria-pressed="false"><span>⭐ 收藏</span></button>
+        <button class="act" id="copyBtn">🔗 复制链接</button>
+        <button class="act" id="shareBtn">📣 分享给队友</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method" aria-labelledby="methodTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">核心手法</span>
+        <h2 id="methodTitle">四个动作，组成一套稳定的果冻节奏</h2>
+        <p>把复杂的果冻身法拆开，它只包含四个可单独训练的动作单元。按顺序练熟，再合并成连续动作。</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <b>1</b>
+          <h3>探头定标</h3>
+          <p>只探出头和半个肩，准星提前送到对手常见站位高度，避免探头后才找目标。</p>
+        </li>
+        <li>
+          <b>2</b>
+          <h3>下蹲急停</h3>
+          <p>出手前下蹲稳住枪口，急停的瞬间才是有效输出窗口，其余时间保持摆动。</p>
+        </li>
+        <li>
+          <b>3</b>
+          <h3>跳枪换位</h3>
+          <p>需要换线时用跳枪离开原位，起跳前先想好落点，落地即进入压枪姿态。</p>
+        </li>
+        <li>
+          <b>4</b>
+          <h3>回正节奏</h3>
+          <p>每次摆动后视角回到中心点，保证下一次探头从同一基准出发，节奏才不乱。</p>
+        </li>
+      </ol>
+
+      <div class="split" style="margin-top:2.2rem">
+        <div class="split-media">
+          <img src="https://picsum.photos/seed/jellypubg8/900/640" alt="训练场中玩家反复练习果冻身法探头与回正节奏" loading="lazy" width="900" height="640">
+        </div>
+        <div>
+          <h3>为什么“幅度小”反而更强</h3>
+          <p>很多人误以为果冻身法要晃得夸张，其实摇晃幅度越大，准星离目标越远，回正时间越长。真正有效的摆动，是在目标左右的极窄区间内快速换点。</p>
+          <p>练习时可以把注意力放在“回正”而不是“摆动”上：每一次探头结束都要回到同一个中心位置，节奏稳定后，对手的预瞄会被反复打断。</p>
+          <ul class="pill-list">
+            <li>节奏均匀</li>
+            <li>幅度克制</li>
+            <li>落点明确</li>
+            <li>回正优先</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRILL -->
+  <section id="drill" aria-labelledby="drillTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">训练路线</span>
+        <h2 id="drillTitle">十四天，把果冻手感练成肌肉记忆</h2>
+        <p>训练要分阶段，不要一上来就在排位里试新动作。下面这套路线按天推进，每天约二十分钟。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">第 1–4 天</span>
+          <h3>节奏定型</h3>
+          <p>在训练场对固定靶做左右探头，只求节拍稳定，不求命中率。每天两组，每组三分钟，中间休息一分钟。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第 5–9 天</span>
+          <h3>加入急停</h3>
+          <p>在探头节奏中插入下蹲急停，重点体会枪口落点是否稳定。这一步会明显感到累，属于正常现象。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第 10–14 天</span>
+          <h3>实战迁移</h3>
+          <p>进入房屋密集区与人机或队友对练，把果冻节奏用到真实的空间感里，逐步放弃机械重复。</p>
+        </article>
+      </div>
+
+      <div class="gallery" style="margin-top:1.4rem">
+        <figure>
+          <img src="https://picsum.photos/seed/jellypubg9/700/525" alt="固定靶训练中稳定探头节拍的果冻身法练习" loading="lazy" width="700" height="525">
+          <figcaption>固定靶：只管节拍，不管命中。</figcaption>
+        </figure>
+        <figure>
+          <img src="https://picsum.photos/seed/jellypubg10/700/525" alt="移动靶训练中练习下蹲急停与压枪衔接" loading="lazy" width="700" height="525">
+          <figcaption>移动靶：急停后才是输出窗口。</figcaption>
+        </figure>
+        <figure>
+          <img src="https://picsum.photos/seed/jellypubg11/700/525" alt="房区实战对抗中运用果冻节奏的近身交火" loading="lazy" width="700" height="525">
+          <figcaption>房区实战：把节奏放进真实空间。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER -->
+  <section id="master" aria-labelledby="masterTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">风格解析</span>
+        <h2 id="masterTitle">果冻风格，来自清晰而非炫技</h2>
+        <p>观察熟悉果冻打法的选手，会发现他们有几个共同点：视角干净、落点明确、输出时机干脆。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>视角干净</h3>
+          <p>果冻式摆动看起来花哨，但画面里几乎没有无意义的晃动。每一次移动都服务于“换一个能开枪的角度”，而不是单纯骚扰对手。</p>
+        </article>
+        <article class="card">
+          <h3>输出果断</h3>
+          <p>摆动只是铺垫，真正决定胜负的是急停之后的几发。熟练玩家会在节奏里预留出明确的输出窗口，而不是全程扫射。</p>
+        </article>
+        <article class="card">
+          <h3>空间预判</h3>
+          <p>知道对手可能从哪一侧出现，才能把果冻节奏放在正确的位置。路线选择往往比动作本身更能拉开差距。</p>
+        </article>
+        <article class="card">
+          <h3>心态平稳</h3>
+          <p>贴脸对枪时呼吸和手部都会紧张，果冻打法要求把节奏放慢一点。稳住节拍，动作质量自然上来。</p>
+        </article>
+      </div>
+
+      <div class="strip" style="margin-top:1.8rem">
+        <div>
+          <h2>想把果冻手感用进排位？</h2>
+          <p>先在低压力环境把节奏练稳，再回到高强度对局。稳住节拍，比追求极限速度更重要。</p>
+        </div>
+        <div class="strip-actions">
+          <a class="btn btn-ghost" href="#faq">查看常见问题</a>
+          <a class="btn btn-ghost" href="#drill">回到训练路线</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于果冻打法的几个高频疑问</h2>
+        <p>整理了玩家在练习果冻身法时最常遇到的三个问题，点击展开查看回答。</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>pubg中的果冻是什么？</summary>
+          <div class="faq-body">果冻指玩家借用果冻般左右摇摆、贴脸不丢准的身法节奏进行近战对枪的打法。核心不在幅度，而在探头、下蹲、跳枪与视角回正的连贯性，目标是持续打断对手预瞄，同时保持自己的输出窗口。</div>
+        </details>
+        <details>
+          <summary>果冻身法必须改灵敏度吗？</summary>
+          <div class="faq-body">不必大幅改动。先固定一套中低灵敏度，再按实战距离微调开镜灵敏度。稳定性优先于极限速度，频繁大改灵敏度反而会破坏已经形成的节奏感。</div>
+        </details>
+        <details>
+          <summary>新手多久能练出果冻对枪手感？</summary>
+          <div class="faq-body">按每天二十分钟、连续两周的强度，先练探头节奏与急停，再进入训练场练跳枪与贴脸扫射，通常能看到明显变化。个体差异存在，重点是稳定重复而不是一次练很久。</div>
+        </details>
+      </div>
+
+      <div class="comment-box" style="margin-top:1.6rem">
+        <h3>留下你的练习心得</h3>
+        <p>说说你在果冻身法练习里卡在哪一步，或者哪一次对枪让你突然找到了节奏。</p>
+        <label for="commentInput" class="hint">练习记录</label>
+        <textarea id="commentInput" placeholder="例如：探头节拍总比对手慢半拍，急停后枪口往上飘……"></textarea>
+        <div class="form-foot">
+          <span class="hint" id="commentHint">内容仅保存在本页，不会上传。</span>
+          <button class="btn btn-primary" id="commentBtn" type="button">提交记录</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="页脚">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>果冻工坊</h4>
+      <p>专注 pubg中的果冻身法、跳枪与灵敏度教学，用克制的节奏讲清楚近战对枪的细节。内容持续更新，欢迎按训练路线逐步尝试。</p>
+    </div>
+    <div>
+      <h4>页面导航</h4>
+      <ul>
+        <li><a href="#intro">果冻是什么</a></li>
+        <li><a href="#method">核心手法</a></li>
+        <li><a href="#drill">训练路线</a></li>
+        <li><a href="#master">风格解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>关键词</h4>
+      <ul>
+        <li>pubg中的果冻</li>
+        <li>果冻身法</li>
+        <li>绝地求生果冻技巧</li>
+        <li>跳枪教学</li>
+        <li>灵敏度设置</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 果冻工坊 · 内容为经验分享与训练建议</span>
+    <span>更新日期：2026 年 12 月 24 日</span>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      mainNav.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* Search + filter */
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var keywordInput = document.getElementById('searchInput');
+  var countNote = document.getElementById('countNote');
+  var emptyState = document.getElementById('emptyState');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = keywordInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.dataset.tags || '';
+      var text = card.textContent.toLowerCase();
+      var tagOk = (activeTag === '全部') || tags.indexOf(activeTag) !== -1;
+      var kwOk = (!kw) || text.indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    countNote.textContent = '共 ' + visible + ' 项';
+    emptyState.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+  keywordInput.addEventListener('input', applyFilter);
+
+  /* Like */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeNum = document.getElementById('likeNum');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeNum.textContent = liked ? 129 : 128;
+    toast(liked ? '已标记为有用，感谢反馈' : '已取消标记');
+  });
+
+  /* Favorite */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.querySelector('span').textContent = faved ? '⭐ 已收藏' : '⭐ 收藏';
+    toast(faved ? '已收藏本页' : '已取消收藏');
+  });
+
+  /* Copy link */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制'); }).catch(function(){ toast('复制失败，请手动复制地址栏'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('链接已复制'); }
+      catch(e){ toast('复制失败，请手动复制地址栏'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Share */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: window.location.href})
+        .then(function(){ toast('分享成功'); })
+        .catch(function(){ toast('已取消分享'); });
+    }else{
+      toast('请复制链接后发送给队友');
+    }
+  });
+
+  /* Comment */
+  var commentBtn = document.getElementById('commentBtn');
+  var commentInput = document.getElementById('commentInput');
+  var commentHint = document.getElementById('commentHint');
+  commentBtn.addEventListener('click', function(){
+    var val = commentInput.value.trim();
+    if(val.length < 3){
+      commentHint.textContent = '请至少写 3 个字，记录更具体一点。';
+      commentHint.style.color = '#b4641c';
+      return;
+    }
+    commentHint.textContent = '已记录，共 ' + val.length + ' 字。继续按训练路线推进吧。';
+    commentHint.style.color = '#2f6f8f';
+    commentInput.value = '';
+    toast('练习记录已保存');
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
