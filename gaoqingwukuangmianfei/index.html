@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高清无矿免费在线观看_无矿高清影视免费观影_在线高清播放平台</title>
+<meta name="description" content="高清无矿免费在线观看平台，提供无矿高清影视剧集在线播放，支持多端同步、片源筛选与收藏追剧，观影流畅清晰，免费观看更方便。">
+<meta name="keywords" content="高清无矿免费在线观看,无矿高清影视,在线高清播放,免费追剧平台">
+<meta property="og:title" content="高清无矿免费在线观看_无矿高清影视免费观影_在线高清播放平台">
+<meta property="og:description" content="无矿高清影视在线播放，片源清晰流畅，支持筛选、收藏与追剧提醒。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --brand:#2f5df6;
+  --brand-dark:#1d3fbe;
+  --brand-soft:#e8eeff;
+  --accent:#ff7a45;
+  --ink:#1a1f2e;
+  --ink-2:#48526b;
+  --ink-3:#7b86a0;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --line:#e3e8f2;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(29,63,190,.10);
+  --shadow-hover:0 16px 40px rgba(29,63,190,.18);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3{margin:0 0 .5em;line-height:1.3;font-weight:700}
+p{margin:0 0 1em}
+
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+/* skip link */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:999;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:800;letter-spacing:.5px;color:var(--brand-dark)}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#6d8cff);
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  box-shadow:0 6px 14px rgba(47,93,246,.35);
+}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.25s}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.25s;
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+.nav ul{display:flex;gap:4px;align-items:center}
+.nav a{
+  display:block;padding:9px 14px;border-radius:10px;font-size:.95rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);outline:none}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 22px;border-radius:999px;font-size:.95rem;font-weight:600;
+  transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,93,246,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,93,246,.34)}
+.btn-ghost{background:var(--brand-soft);color:var(--brand-dark)}
+.btn-ghost:hover{background:#dbe4ff;transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #a9bcff;outline-offset:2px}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#eaf0ff 0%,#f5f7fc 55%,#ffffff 100%);
+  padding:clamp(48px,7vw,92px) 0 clamp(40px,6vw,72px);
+}
+.hero::before{
+  content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,93,246,.16),transparent 65%);
+  top:-180px;right:-120px;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,56px);align-items:center;position:relative}
+.tagline{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);color:var(--brand-dark);
+  padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:18px;
+}
+.tagline i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+h1{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--brand)}
+.hero-desc{color:var(--ink-2);font-size:clamp(.96rem,1.6vw,1.05rem);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 26px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(16px,4vw,36px);padding-top:18px;border-top:1px dashed var(--line)}
+.stat strong{display:block;font-size:clamp(1.25rem,2.6vw,1.7rem);color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-card{
+  background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);
+}
+.hero-card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
+.hero-card .thumb img{width:100%;height:100%;object-fit:cover}
+.hero-card .play-badge{
+  position:absolute;left:16px;bottom:16px;background:rgba(20,26,44,.72);color:#fff;
+  padding:7px 13px;border-radius:999px;font-size:.78rem;backdrop-filter:blur(6px);
+}
+.hero-card .meta{padding:16px 18px}
+.hero-card .meta h3{font-size:1.05rem;margin-bottom:6px}
+.hero-card .meta p{margin:0;color:var(--ink-3);font-size:.85rem}
+
+/* section base */
+.section{padding:clamp(46px,7vw,84px) 0}
+.section-head{max-width:46em;margin-bottom:clamp(22px,4vw,38px)}
+.eyebrow{color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:block}
+.section-head h2{font-size:clamp(1.4rem,3vw,2rem)}
+.section-head p{color:var(--ink-2);margin:0}
+
+/* filters */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px;
+}
+.chip{
+  padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:.88rem;font-weight:600;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,93,246,.28)}
+.chip:focus-visible{outline:3px solid #a9bcff;outline-offset:2px}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;min-width:220px;
+}
+.search-box input{
+  border:none;outline:none;font-size:.9rem;width:100%;background:transparent;color:var(--ink);font-family:inherit;
+}
+.search-box button{
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:600;font-size:.82rem;
+  padding:7px 14px;border-radius:999px;transition:.2s;
+}
+.search-box button:hover{background:#dbe4ff}
+.result-tip{font-size:.85rem;color:var(--ink-3);margin:0 0 18px;min-height:1.4em}
+
+/* cards grid */
+.card-grid{
+  display:grid;gap:clamp(16px,2.4vw,24px);
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#cfdaff}
+.card .cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:#eef2fb}
+.card .cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .cover img{transform:scale(1.06)}
+.card .badge{
+  position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:var(--brand-dark);
+  font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;
+}
+.card .score{
+  position:absolute;top:12px;right:12px;background:rgba(20,26,44,.78);color:#fff;
+  font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:999px;
+}
+.card-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1rem;margin-bottom:6px}
+.card-body p{color:var(--ink-3);font-size:.85rem;margin:0 0 14px;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.74rem;color:var(--brand-dark);background:var(--brand-soft);padding:3px 9px;border-radius:6px}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--ink-2);
+  padding:6px 10px;border-radius:10px;border:1px solid var(--line);transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.icon-btn[aria-pressed="true"]{background:#fff1ea;border-color:#ffc6ab;color:#d2541c}
+.icon-btn:focus-visible{outline:3px solid #a9bcff;outline-offset:2px}
+.empty{
+  grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--ink-3);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* features */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(16px,2.4vw,24px)}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,28px);
+  transition:transform .25s,box-shadow .25s;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .ico{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-size:1.2rem;margin-bottom:14px;font-weight:800;
+}
+.feature h3{font-size:1.05rem}
+.feature p{color:var(--ink-2);font-size:.92rem;margin:0}
+
+/* steps */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{
+  background:#fff;border-radius:var(--radius);padding:22px 22px 22px;border:1px solid var(--line);position:relative;
+}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  display:inline-block;font-size:.82rem;font-weight:800;color:#fff;background:var(--brand);
+  padding:4px 10px;border-radius:8px;margin-bottom:12px;
+}
+.step h3{font-size:1rem;margin-bottom:6px}
+.step p{color:var(--ink-2);font-size:.9rem;margin:0}
+
+/* news */
+.news-list{display:grid;gap:18px}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,1.4vw,26px);
+  display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;
+  transition:transform .25s,box-shadow .25s;
+}
+.news-item:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.news-date{
+  text-align:center;background:var(--brand-soft);border-radius:12px;padding:10px 14px;min-width:76px;
+}
+.news-date strong{display:block;font-size:1.3rem;color:var(--brand-dark);line-height:1}
+.news-date span{font-size:.76rem;color:var(--ink-3)}
+.news-item h3{font-size:1.02rem;margin-bottom:4px}
+.news-item p{color:var(--ink-2);font-size:.9rem;margin:0}
+
+/* faq */
+.faq-list{display:grid;gap:12px;max-width:62em}
+.faq{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.faq-question{
+  width:100%;text-align:left;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:1rem;font-weight:700;color:var(--ink);transition:background .2s;
+}
+.faq-question:hover{background:#f7f9ff}
+.faq-question:focus-visible{outline:3px solid #a9bcff;outline-offset:-3px}
+.faq-question .plus{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:1rem;font-weight:800;transition:transform .25s;
+}
+.faq-question[aria-expanded="true"] .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-answer{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+}
+.faq-answer-inner{padding:0 22px 18px;color:var(--ink-2);font-size:.93rem}
+.faq-answer-inner p{margin:0}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#243a78,#2f5df6 60%,#5c7dff);
+  color:#fff;border-radius:24px;padding:clamp(30px,5vw,56px);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;
+  box-shadow:0 20px 50px rgba(36,58,120,.32);position:relative;overflow:hidden;
+}
+.cta-band::after{
+  content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);right:-90px;bottom:-140px;
+}
+.cta-band h2{font-size:clamp(1.4rem,3vw,2rem);color:#fff}
+.cta-band p{color:rgba(255,255,255,.86);margin:0}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.cta-actions .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.cta-actions .btn-primary:hover{background:#f0f4ff}
+.cta-actions .btn-ghost{background:rgba(255,255,255,.16);color:#fff}
+.cta-actions .btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* footer */
+.site-footer{background:#16203c;color:#c9d2e8;padding:clamp(38px,6vw,64px) 0 24px;margin-top:clamp(40px,6vw,70px)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer-brand .logo{color:#fff;margin-bottom:12px}
+.footer-brand p{font-size:.88rem;color:#9aa6c4;max-width:30em}
+.footer-col h3{font-size:.95rem;color:#fff;margin-bottom:14px}
+.footer-col a{display:block;font-size:.88rem;color:#9aa6c4;padding:5px 0;transition:color .2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:20px;font-size:.82rem;color:#8b97b8}
+.footer-bottom a{color:#8b97b8}
+.footer-bottom a:hover{color:#fff}
+
+/* toast + back to top */
+.toast-wrap{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:300;opacity:0;pointer-events:none;transition:.3s}
+.toast-wrap.show{opacity:1;transform:translate(-50%,0)}
+.toast{
+  background:rgba(22,32,60,.95);color:#fff;padding:12px 22px;border-radius:999px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);white-space:nowrap;
+}
+.back-top{
+  position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;z-index:200;
+  box-shadow:0 10px 26px rgba(47,93,246,.4);opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:.3s;font-size:1.1rem;
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:var(--brand-dark)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-visual{max-width:620px}
+  .cta-band{grid-template-columns:1fr}
+  .cta-actions{justify-content:flex-start}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 16px 30px rgba(22,32,60,.10);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;
+  }
+  .nav.open{max-height:340px}
+  .nav ul{flex-direction:column;align-items:stretch;padding:10px 16px 16px;gap:2px}
+  .nav a{padding:12px 14px}
+  .header-actions .btn{padding:9px 16px;font-size:.86rem}
+  .search-box{margin-left:0;width:100%}
+  .news-item{grid-template-columns:auto 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .result-tip{margin-top:-6px}
+}
+@media (max-width:480px){
+  .logo-mark{width:32px;height:32px;font-size:.78rem}
+  .logo{font-size:1rem}
+  .hero-actions .btn{flex:1 1 auto}
+  .header-actions{gap:6px}
+  .card-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"高清无矿免费在线观看",
+  "url":"https://example.com/",
+  "description":"高清无矿免费在线观看平台，提供无矿高清影视剧集在线播放，支持多端同步、片源筛选与收藏追剧。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"高清无矿免费在线观看",
+  "url":"https://example.com/",
+  "logo":"https://example.com/logo.png",
+  "description":"面向影视爱好者的无矿高清在线播放与追剧服务平台。"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="高清无矿免费在线观看 首页">
+      <span class="logo-mark" aria-hidden="true">高清</span>
+      <span>高清无矿免费在线观看</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">
+      <span></span>
+    </button>
+
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#library">精选片库</a></li>
+        <li><a href="#features">观影优势</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#news">最新动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="shareTop" type="button">分享</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="tagline"><i aria-hidden="true"></i>无矿片源 · 高清画质 · 多端同步</span>
+        <h1>高清无矿免费在线观看，<em>把清晰流畅的观影体验</em>装进口袋</h1>
+        <p class="hero-desc">这里聚合了口碑稳定的无矿高清影视剧集，支持按类型、地区与年份快速筛选。无论使用手机、平板还是电脑，都能在全屏模式下获得稳定流畅的播放体验，收藏喜欢的作品还可以随时继续观看。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入精选片库</a>
+          <a class="btn btn-ghost" href="#guide">了解使用方式</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>3,800+</strong><span>高清无矿片源</span></div>
+          <div class="stat"><strong>12 类</strong><span>影视题材分区</span></div>
+          <div class="stat"><strong>1080P</strong><span>主推播放清晰度</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <article class="hero-card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80" alt="影院银幕与座席全景，代表高清无矿免费在线观看的沉浸式观影场景" loading="eager">
+            <span class="play-badge">正在热播 · 无矿高清</span>
+          </div>
+          <div class="meta">
+            <h3>《长夜灯塔》全集上线</h3>
+            <p>悬疑剧情 · 12 集 · 1080P 无矿片源 · 已收藏 2.4 万人</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="library">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Library</span>
+        <h2>精选无矿高清片库</h2>
+        <p>按题材与关键词自由筛选，快速找到契合当下心情的高清无矿影视内容，所有条目均可进入播放详情页继续操作。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="片源筛选">
+        <button class="chip" data-filter="all" aria-pressed="true" type="button">全部</button>
+        <button class="chip" data-filter="悬疑" aria-pressed="false" type="button">悬疑</button>
+        <button class="chip" data-filter="都市" aria-pressed="false" type="button">都市</button>
+        <button class="chip" data-filter="纪录" aria-pressed="false" type="button">纪录</button>
+        <button class="chip" data-filter="动画" aria-pressed="false" type="button">动画</button>
+        <button class="chip" data-filter="科幻" aria-pressed="false" type="button">科幻</button>
+        <div class="search-box">
+          <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索片名</label>
+          <input id="searchInput" type="search" placeholder="搜索片名或题材，如“灯塔”" autocomplete="off">
+          <button id="searchBtn" type="button">搜索</button>
+        </div>
+      </div>
+
+      <p class="result-tip" id="resultTip" aria-live="polite"></p>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="悬疑" data-name="长夜灯塔">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=700&q=80" alt="夜色中的海滨灯塔剧照，对应悬疑剧长夜灯塔的高清无矿播放" loading="lazy">
+            <span class="badge">悬疑</span>
+            <span class="score">9.2</span>
+          </div>
+          <div class="card-body">
+            <h3>长夜灯塔</h3>
+            <p>小镇连续失踪案背后的守塔人秘密，节奏克制，画面质感突出。</p>
+            <div class="card-foot">
+              <div class="tags"><span class="tag">1080P</span><span class="tag">12集</span></div>
+              <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="都市" data-name="午夜便利店">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80" alt="城市夜晚街道灯光画面，代表都市剧午夜便利店的在线高清场景" loading="lazy">
+            <span class="badge">都市</span>
+            <span class="score">8.8</span>
+          </div>
+          <div class="card-body">
+            <h3>午夜便利店</h3>
+            <p>五段人生在城市转角交汇，温暖琐碎又真实的都市群像故事。</p>
+            <div class="card-foot">
+              <div class="tags"><span class="tag">高清</span><span class="tag">24集</span></div>
+              <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="纪录" data-name="山海之间">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="云雾缭绕的高山景观，对应纪录作品山海之间的无矿高清镜头" loading="lazy">
+            <span class="badge">纪录</span>
+            <span class="score">9.5</span>
+          </div>
+          <div class="card-body">
+            <h3>山海之间</h3>
+            <p>跟随巡护队穿越季风带，记录海岸线与山脉的四季更替。</p>
+            <div class="card-foot">
+              <div class="tags"><span class="tag">4K</span><span class="tag">6集</span></div>
+              <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="动画" data-name="萤火列车">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="黄昏与灯火交织的旅途画面，诠释动画片萤火列车的在线播放氛围" loading="lazy">
+            <span class="badge">动画</span>
+            <span class="score">9.0</span>
+          </div>
+          <div class="card-body">
+            <h3>萤火列车</h3>
+            <p>少女与机械师结伴穿越夜空铁道，一段关于告别的奇幻旅程。</p>
+            <div class="card-foot">
+              <div class="tags"><span class="tag">高清</span><span class="tag">剧场版</span></div>
+              <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="科幻" data-name="静默引力">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=80" alt="深空星云影像，表现科幻剧静默引力的高清无矿视觉风格" loading="lazy">
+            <span class="badge">科幻</span>
+            <span class="score">8.9</span>
+          </div>
+          <div class="card-body">
+            <h3>静默引力</h3>
+            <p>空间站失联七十二小时后，留守工程师发现被删改的航行日志。</p>
+            <div class="card-foot">
+              <div class="tags"><span class="tag">1080P</span><span class="tag">10集</span></div>
+              <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑" data-name="回声档案">
+          <div class="cover">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80" alt="档案室与灯光特写，呼应悬疑剧回声档案的高清无矿观看主题" loading="lazy">
+            <span class="badge">悬疑</span>
+            <span class="score">9.1</span>
+          </div>
+          <div class="card-body">
+            <h3>回声档案</h3>
+            <p>旧磁带里的录音指向二十年前的一桩悬案，调查重新启动。</p>
+            <div class="card-foot">
+              <div class="tags"><span class="tag">高清</span><span class="tag">16集</span></div>
+              <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Us</span>
+        <h2>为什么选择我们的无矿高清观看体验</h2>
+        <p>从片源质量到播放稳定性，再到跨设备的观看衔接，高清无矿免费在线观看在每个环节都尽量减少打扰，让注意力回到内容本身。</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ico" aria-hidden="true">画</div>
+          <h3>画质稳定清晰</h3>
+          <p>主推 1080P 无矿片源，画面细节保留充分，暗部层次与字幕清晰度经过统一校验，长时间观看不刺眼。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">速</div>
+          <h3>加载与拖动流畅</h3>
+          <p>多节点分发自适应选择，起播等待更短，选集与进度条拖动时的缓冲表现稳定，减少中途卡顿带来的割裂感。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">联</div>
+          <h3>多端同步追剧</h3>
+          <p>手机、平板与电脑共享观看记录，通勤路上看到第几集，回家打开电视端可以接着看，无需反复寻找进度。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">筛</div>
+          <h3>题材筛选直观</h3>
+          <p>悬疑、都市、纪录、动画、科幻等分区标签清晰，配合关键词搜索，几秒钟就能定位想看的作品。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">藏</div>
+          <h3>收藏与追更提醒</h3>
+          <p>一键收藏感兴趣的作品，新集更新时给出提示，把想看的内容集中管理，避免错过连载更新。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">净</div>
+          <h3>界面干净易用</h3>
+          <p>播放页布局简洁，控制条与选集面板层级分明，夜间观看模式降低亮度刺激，适合长时间连续观影。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Guide</span>
+        <h2>三步开始高清无矿免费在线观看</h2>
+        <p>无需复杂设置，按照下面的顺序操作，即可在常见设备上顺利进入高清无矿影视播放页面。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>选片或搜索</h3>
+          <p>在片库中通过题材标签浏览，或在搜索框输入片名关键词，系统会即时过滤并给出匹配结果。</p>
+        </div>
+        <div class="step">
+          <h3>进入播放详情</h3>
+          <p>点击作品卡片查看简介、集数与清晰度说明，选择对应线路后即可开始高清无矿播放。</p>
+        </div>
+        <div class="step">
+          <h3>收藏继续观看</h3>
+          <p>点击收藏按钮保存作品，下次打开时可从观看记录处继续，减少重复查找的时间成本。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">News</span>
+        <h2>平台动态与片源更新</h2>
+        <p>持续整理高清无矿片源的更新节奏与播放体验优化记录，帮助观众了解近期值得关注的内容变化。</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><strong>23</strong><span>12月</span></div>
+          <div>
+            <h3>悬疑题材专区完成画质统一校准</h3>
+            <p>本次更新对悬疑专区内二十余部作品的暗部细节与字幕描边进行复核，高清无矿播放时的画面层次更分明，夜间观看更舒适。</p>
+          </div>
+          <span class="tag">片源更新</span>
+        </article>
+
+        <article class="news-item">
+          <div class="news-date"><strong>18</strong><span>12月</span></div>
+          <div>
+            <h3>移动端选集面板改版上线</h3>
+            <p>手机端选集入口调整为底部抽屉式设计，单手操作更顺手；收藏状态与观看进度在同一屏内呈现，追剧时切换更自然。</p>
+          </div>
+          <span class="tag">体验优化</span>
+        </article>
+
+        <article class="news-item">
+          <div class="news-date"><strong>09</strong><span>12月</span></div>
+          <div>
+            <h3>纪录分区新增《山海之间》高清版本</h3>
+            <p>六集自然纪录作品《山海之间》上线高清无矿版本，画面以慢节奏长镜头为主，适合在周末以全屏模式完整观看。</p>
+          </div>
+          <span class="tag">新片上线</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于高清无矿观看的常见问题</h2>
+        <p>整理了观众在片库筛选、播放清晰度与收藏追更过程中最常遇到的一些疑问。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq">
+          <button class="faq-question" type="button" aria-expanded="false">
+            这里的高清无矿片源和普通片源有什么区别？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner"><p>无矿片源在码率与画面完整度上经过统一处理，避免出现明显跳帧、花屏与音画不同步的情况，配合自适应分发可以在弱网环境下保持相对稳定的清晰度表现。</p></div>
+          </div>
+        </div>
+
+        <div class="faq">
+          <button class="faq-question" type="button" aria-expanded="false">
+            手机上观看网络不够稳定，有什么建议？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner"><p>建议在 Wi-Fi 环境下观看高清无矿片源，并保持设备电量充足；若使用移动网络，可选择较低的清晰度档位，减少切换时的缓冲等待。</p></div>
+          </div>
+        </div>
+
+        <div class="faq">
+          <button class="faq-question" type="button" aria-expanded="false">
+            收藏的作品会在更新时提醒吗？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner"><p>会。点击卡片上的收藏按钮后，作品会被加入个人追更列表，连载剧集有新集上线时可在列表中看到更新标记，方便按顺序继续观看。</p></div>
+          </div>
+        </div>
+
+        <div class="faq">
+          <button class="faq-question" type="button" aria-expanded="false">
+            搜索不到某部作品时应该怎么办？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner"><p>可以先减少关键词长度，只输入片名中的两到三个字，或改用题材标签筛选；如果仍然没有结果，说明该作品暂未收录，可以稍后再来查看片库更新情况。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cta" style="padding-bottom:0">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>准备好开始一段高清无矿的观影时光了吗？</h2>
+          <p>挑选一部喜欢的作品，收藏、分享并固定到自己的追更列表，让每次打开都直达想看的画面。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#library">浏览片库</a>
+          <button class="btn btn-ghost" id="shareCta" type="button">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true">高清</span>
+          <span>高清无矿免费在线观看</span>
+        </a>
+        <p>专注无矿高清影视的在线观看与追剧服务，整合题材筛选、收藏追更与多端同步能力，为影视爱好者提供清晰流畅的观看体验。</p>
+      </div>
+      <div class="footer-col">
+        <h3>内容导航</h3>
+        <a href="#library">精选片库</a>
+        <a href="#features">观影优势</a>
+        <a href="#guide">使用指南</a>
+        <a href="#news">最新动态</a>
+      </div>
+      <div class="footer-col">
+        <h3>观看帮助</h3>
+        <a href="#faq">常见问题</a>
+        <a href="#guide">播放说明</a>
+        <a href="#library">片源筛选</a>
+        <a href="#cta">追更管理</a>
+      </div>
+      <div class="footer-col">
+        <h3>快捷入口</h3>
+        <a href="#top">回到首页</a>
+        <button class="icon-btn" id="footerCopy" type="button" style="color:#9aa6c4;border-color:rgba(255,255,255,.2);background:transparent">复制本页链接</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 高清无矿免费在线观看 · 高清无矿影视在线播放平台</span>
+      <span><a href="#top">返回顶部</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"><div class="toast" id="toastMsg"></div></div>
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    siteNav.classList.toggle('open', !expanded);
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navToggle.setAttribute('aria-expanded','false');
+      siteNav.classList.remove('open');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toastWrap = document.getElementById('toastWrap');
+  var toastMsg = document.getElementById('toastMsg');
+  var toastTimer = null;
+  function showToast(msg){
+    toastMsg.textContent = msg;
+    toastWrap.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastWrap.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 复制链接 ---------- */
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可分享给朋友');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('页面链接已复制，可分享给朋友'); }
+    catch(e){ showToast('当前浏览器不支持自动复制，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+  document.getElementById('shareTop').addEventListener('click', copyLink);
+  document.getElementById('shareCta').addEventListener('click', copyLink);
+  document.getElementById('footerCopy').addEventListener('click', copyLink);
+
+  /* ---------- 收藏状态切换 ---------- */
+  var grid = document.getElementById('cardGrid');
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.fav');
+    if(!btn) return;
+    var pressed = btn.getAttribute('aria-pressed') === 'true';
+    btn.setAttribute('aria-pressed', String(!pressed));
+    var card = btn.closest('.card');
+    var name = card ? card.getAttribute('data-name') : '';
+    if(!pressed){
+      btn.textContent = '已收藏';
+      showToast('已收藏《' + name + '》，更新时可第一时间看到');
+    } else {
+      btn.textContent = '收藏';
+      showToast('已取消收藏《' + name + '》');
+    }
+  });
+
+  /* ---------- 标签筛选 + 搜索过滤 ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var resultTip = document.getElementById('resultTip');
+  var emptyBox = document.createElement('div');
+  emptyBox.className = 'empty';
+  emptyBox.textContent = '没有找到匹配的作品，试试更换题材标签或缩短搜索关键词。';
+
+  var state = { filter:'all', keyword:'' };
+
+  function applyFilter(){
+    var kw = state.keyword.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat') || '';
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var catOk = state.filter === 'all' || cat === state.filter;
+      var kwOk = !kw || name.indexOf(kw) > -1 || text.indexOf(kw) > -1 || cat.toLowerCase().indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+
+    if(visible === 0){
+      if(!emptyBox.parentNode) grid.appendChild(emptyBox);
+      emptyBox.style.display = '';
+    } else if(emptyBox.parentNode){
+      emptyBox.style.display = 'none';
+    }
+
+    var label = state.filter === 'all' ? '全部题材' : '「' + state.filter + '」题材';
+    if(kw){
+      resultTip.textContent = '在' + label + '中搜索“' + state.keyword.trim() + '”，共找到 ' + visible + ' 部高清无矿作品';
+    } else {
+      resultTip.textContent = '当前显示 ' + label + '，共 ' + visible + ' 部高清无矿作品';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      state.filter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  function doSearch(){
+    state.keyword = searchInput.value || '';
+    applyFilter();
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('input', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  applyFilter();
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  var faqBtns = Array.prototype.slice.call(document.querySelectorAll('.faq-question'));
+  faqBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var panel = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if(!expanded){
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      } else {
+        panel.style.maxHeight = '0px';
+      }
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var backTop = document.getElementById('backTop');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      if(window.scrollY > 420){ backTop.classList.add('show'); }
+      else { backTop.classList.remove('show'); }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
