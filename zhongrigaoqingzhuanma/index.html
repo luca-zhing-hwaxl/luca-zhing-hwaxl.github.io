@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中日高清转码mf_影视高清转码工具_中日字幕转码方案</title>
+<meta name="description" content="中日高清转码mf专注中日影视素材的高清转码与字幕编码，提供转码管线、格式对照、参数调优与常见问题解答，帮助片源稳定输出可用成片。">
+<meta name="keywords" content="中日高清转码mf,高清转码,中日字幕转码,视频转码工具,转码参数">
+<meta name="theme-color" content="#1b2a41">
+<link rel="canonical" href="https://www.zr-hd-transcode.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "中日高清转码mf",
+  "url": "https://www.zr-hd-transcode.example/",
+  "inLanguage": "zh-CN",
+  "description": "中日高清转码mf提供中日影视素材的高清转码管线、字幕封装与参数调优方案。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "中日高清转码mf",
+    "url": "https://www.zr-hd-transcode.example/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1b2a41;
+  --brand-2:#2f5d8f;
+  --accent:#e8743b;
+  --accent-2:#f2a35e;
+  --ink:#1e2733;
+  --ink-2:#4a5768;
+  --line:#dfe5ec;
+  --bg:#f5f7fa;
+  --bg-2:#eef2f7;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 28px rgba(27,42,65,.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,.5vw + .82rem,1.05rem);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover{color:var(--accent);}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.01em;}
+h1{font-size:clamp(1.6rem,3.6vw,2.6rem);}
+h2{font-size:clamp(1.35rem,2.4vw,1.9rem);}
+h3{font-size:clamp(1.05rem,1.4vw,1.25rem);}
+p{margin:0 0 1em;color:var(--ink-2);}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(1rem,3vw,2rem);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:66px;}
+.logo{
+  font-size:1.12rem;font-weight:700;color:var(--brand);
+  display:flex;align-items:center;gap:.55rem;letter-spacing:.02em;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:.75rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--brand);
+  border-radius:10px;padding:.45rem .7rem;font-size:.9rem;cursor:pointer;
+}
+.site-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;}
+.site-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;
+  color:var(--ink-2);font-weight:500;font-size:.94rem;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--bg-2);color:var(--brand);}
+.site-nav a.is-active{background:var(--brand);color:#fff;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% 12%,rgba(232,116,59,.22),transparent 60%),
+    linear-gradient(150deg,#1b2a41 0%,#243f5f 55%,#2f5d8f 100%);
+  color:#fff;padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,6vw,4rem);
+}
+.hero p{color:rgba(255,255,255,.86);}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
+  padding:.32rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.06em;
+  margin-bottom:1rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(232,116,59,.35);}
+.btn-primary:hover{transform:translateY(-2px);background:#d9652c;color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-2px);}
+.hero-stats{display:flex;gap:clamp(.8rem,2vw,1.6rem);margin-top:1.9rem;flex-wrap:wrap;}
+.stat{min-width:96px;}
+.stat b{display:block;font-size:1.5rem;color:var(--accent-2);line-height:1.2;}
+.stat span{font-size:.82rem;color:rgba(255,255,255,.78);}
+.hero-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--radius);padding:clamp(1rem,2.4vw,1.6rem);
+}
+.hero-card h3{color:#fff;font-size:1.02rem;margin-bottom:.8rem;}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;}
+.hero-card li{display:flex;gap:.6rem;font-size:.9rem;color:rgba(255,255,255,.88);}
+.hero-card li i{
+  flex:0 0 8px;height:8px;margin-top:.55rem;border-radius:50%;background:var(--accent-2);
+}
+
+/* Section basics */
+.section{padding:clamp(2.4rem,6vw,4rem) 0;}
+.section-head{max-width:760px;margin-bottom:clamp(1.5rem,3vw,2.2rem);}
+.section-head .kicker{
+  color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.section-alt{background:var(--white);}
+.grid{display:grid;gap:clamp(1rem,2.2vw,1.6rem);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.1rem,2vw,1.5rem);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d6e6;}
+.card h3{margin-bottom:.4rem;color:var(--brand);}
+.card p{font-size:.93rem;margin-bottom:0;}
+.card-icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--bg-2);color:var(--brand-2);font-size:1.15rem;margin-bottom:.9rem;
+}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.figure{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;
+}
+.figure figcaption{font-size:.82rem;color:var(--ink-2);padding:.7rem 1rem;background:var(--bg-2);}
+
+/* Filter bar */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:all .18s ease;font-weight:500;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{display:flex;gap:.5rem;margin-left:auto;}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;
+  min-width:min(260px,60vw);background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(47,93,143,.15);}
+
+/* Param cards */
+.param-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;display:flex;flex-direction:column;gap:.6rem;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.param-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;
+  background:rgba(47,93,143,.1);color:var(--brand-2);padding:.18rem .6rem;border-radius:6px;
+}
+.param-card h3{font-size:1.03rem;margin:0;color:var(--brand);}
+.param-meta{font-size:.84rem;color:var(--ink-2);}
+.param-actions{display:flex;gap:.5rem;align-items:center;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;
+  padding:.32rem .65rem;font-size:.82rem;cursor:pointer;transition:all .18s ease;
+}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent);}
+.mini-btn.is-liked{background:rgba(232,116,59,.12);border-color:var(--accent);color:#c85a24;}
+.mini-btn.is-saved{background:rgba(47,93,143,.12);border-color:var(--brand-2);color:var(--brand);}
+.empty-tip{
+  grid-column:1/-1;text-align:center;padding:2rem;color:var(--ink-2);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,1.5rem);counter-reset:s;}
+.step{
+  position:relative;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.5rem 1.2rem 1.2rem;
+}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  position:absolute;top:-14px;left:1.2rem;font-size:.78rem;font-weight:800;
+  background:var(--brand);color:#fff;padding:.24rem .6rem;border-radius:8px;letter-spacing:.04em;
+}
+.step h3{font-size:1rem;margin-bottom:.35rem;color:var(--brand);}
+.step p{font-size:.9rem;margin:0;}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:600;color:var(--brand);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q::after{content:"+";font-size:1.2rem;color:var(--accent);transition:transform .2s ease;}
+.faq-item.is-open .faq-q::after{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;}
+.faq-item.is-open .faq-a{max-height:320px;}
+.faq-a p{padding:0 1.1rem 1rem;margin:0;font-size:.92rem;}
+
+/* Footer */
+.site-footer{background:var(--brand);color:rgba(255,255,255,.78);padding:clamp(2.2rem,5vw,3.2rem) 0 1.4rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(1.2rem,3vw,2.5rem);}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+.site-footer p{color:rgba(255,255,255,.72);font-size:.9rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+.site-footer a{color:rgba(255,255,255,.78);font-size:.9rem;}
+.site-footer a:hover{color:var(--accent-2);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:1.8rem;padding-top:1.1rem;
+  font-size:.82rem;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* Toast & back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:.65rem 1.1rem;border-radius:10px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;
+  box-shadow:0 10px 26px rgba(27,42,65,.3);
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--accent);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(232,116,59,.4);opacity:0;pointer-events:none;
+  transition:all .25s ease;z-index:60;
+}
+.to-top.is-show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:#d9652c;}
+
+/* Responsive */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(27,42,65,.1);
+    max-height:0;overflow:hidden;transition:max-height .28s ease;
+  }
+  .site-nav.is-open{max-height:420px;}
+  .site-nav ul{flex-direction:column;padding:.6rem clamp(1rem,4vw,2rem) 1rem;gap:.2rem;}
+  .site-nav a{padding:.65rem .8rem;}
+  .g3,.g2,.g4,.steps{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;}
+  .hero-actions .btn{flex:1 1 auto;justify-content:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">mf</span>
+      中日高清转码mf
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-controls="siteNav" aria-expanded="false">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a class="is-active" href="#top">首页</a></li>
+        <li><a href="#pipeline">转码管线</a></li>
+        <li><a href="#params">参数方案</a></li>
+        <li><a href="#compare">格式对照</a></li>
+        <li><a href="#flow">作业流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">中日双语片源 · 高清转码工作台</span>
+        <h1>中日高清转码mf：让中日影视素材在高清画质下稳定成片</h1>
+        <p>中日高清转码mf面向中日合拍内容、剧集译制与日文番组素材，提供从片源检测、字幕编码、参数预设到成片校验的完整转码方案。我们把分辨率、码率、帧率与字幕样式放在同一条链路上考虑，避免反复转码带来的画质衰减与时间码漂移。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#params">查看参数方案</a>
+          <a class="btn btn-ghost" href="#pipeline">了解转码管线</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1080p</b><span>基准输出分辨率</span></div>
+          <div class="stat"><b>25/30fps</b><span>帧率对齐策略</span></div>
+          <div class="stat"><b>2 语种</b><span>中日字幕并行封装</span></div>
+          <div class="stat"><b>12 套</b><span>可复用参数预设</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="核心能力清单">
+        <h3>一次说明白的能力边界</h3>
+        <ul>
+          <li><i></i><span>片源体检：分辨率、场序、音轨与字幕轨一次读清</span></li>
+          <li><i></i><span>中日双字幕统一时间轴，硬字幕与软字幕可选</span></li>
+          <li><i></i><span>码率控制以画面复杂度为准，不做一味压小</span></li>
+          <li><i></i><span>成片回检：逐段抽帧比对，确认无黑帧与音画不同步</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Pipeline -->
+  <section class="section" id="pipeline">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Pipeline</div>
+        <h2>中日高清转码mf的转码管线如何组织</h2>
+        <p>一条可靠的高清转码管线，重点不在软件界面，而在于每一步的输入输出是否被严格定义。中日高清转码mf把中文字幕与日文字幕视为两个独立但同步的字幕流，先解析后封装，再统一做画质与音轨的合成处理。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">①</div>
+          <h3>片源解析与体检</h3>
+          <p>读取封装格式、视频编码、色彩标记与音轨声道布局，同时确认字幕是内嵌还是外挂。此阶段只做记录不做修改，保证后续每一步都可追溯。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">②</div>
+          <h3>字幕编码统一</h3>
+          <p>中日字幕优先统一到 UTF-8，再按目标封装转换为相应字幕流。日文假名与中文生僻字容易出现编码错位，统一字符集是高清转码前的必要动作。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">③</div>
+          <h3>视频重编码</h3>
+          <p>依据画幅、运动复杂度和目标平台选择编码器与预设。静止对话场景可适当降低码率，动作与夜景段落则保留更高比特预算。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">④</div>
+          <h3>音轨与封装</h3>
+          <p>按需选择直通或重编码，明确声道与采样率，再与中日字幕轨一同写入目标容器，避免播放器识别顺序混乱。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⑤</div>
+          <h3>抽帧回检</h3>
+          <p>成片按段落抽帧比对画面细节，重点检查暗部块状、字幕锯齿与时间轴偏移，确认稳定后再交付。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⑥</div>
+          <h3>命名与归档</h3>
+          <p>统一命名规则，记录分辨率、码率与字幕语言，方便后续复用同一套中日高清转码参数，减少重复调试。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Params -->
+  <section class="section section-alt" id="params">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Presets</div>
+        <h2>可筛选的高清转码参数方案</h2>
+        <p>以下方案按使用场景归类，点击标签筛选，或在搜索框输入关键词实时过滤。每条方案可点赞与收藏，方便团队内部快速确认最终采用哪一套。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip is-active" data-filter="all">全部方案</button>
+        <button class="chip" data-filter="web">网络播放</button>
+        <button class="chip" data-filter="archive">归档留存</button>
+        <button class="chip" data-filter="subtitle">双语字幕</button>
+        <div class="search-box">
+          <input type="search" id="paramSearch" placeholder="搜索：1080p、字幕、码率…" aria-label="搜索转码参数方案">
+        </div>
+      </div>
+
+      <div class="grid g3" id="paramGrid">
+        <article class="param-card" data-cat="web" data-key="1080p 网络播放 高帧率 中文字幕">
+          <span class="tag">网络播放</span>
+          <h3>1080p 高帧率网络版</h3>
+          <p>面向在线播放场景，保证中文字幕清晰可读，兼顾体积与流畅度，适合剧集连续分发。</p>
+          <div class="param-meta">分辨率 1920×1080 · 帧率 25fps · 中文字幕硬嵌</div>
+          <div class="param-actions">
+            <button class="mini-btn like-btn" data-count="126">赞 <span>126</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="param-card" data-cat="web" data-key="720p 移动端 轻量 日文字幕">
+          <span class="tag">网络播放</span>
+          <h3>720p 移动端轻量版</h3>
+          <p>针对移动网络环境，合理压缩码率同时保留字幕可读性，日文字幕字号放大一档。</p>
+          <div class="param-meta">分辨率 1280×720 · 帧率 30fps · 日文字幕硬嵌</div>
+          <div class="param-actions">
+            <button class="mini-btn like-btn" data-count="88">赞 <span>88</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="param-card" data-cat="archive" data-key="4K 归档 高码率 原音轨">
+          <span class="tag">归档留存</span>
+          <h3>4K 高码率归档版</h3>
+          <p>为长期留存准备，保留原始音轨与完整字幕流，画质优先于体积，适合素材母带管理。</p>
+          <div class="param-meta">分辨率 3840×2160 · 原音轨直通 · 双语字幕软封装</div>
+          <div class="param-actions">
+            <button class="mini-btn like-btn" data-count="203">赞 <span>203</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="param-card" data-cat="subtitle" data-key="中日双语 字幕 时间轴 软字幕">
+          <span class="tag">双语字幕</span>
+          <h3>中日双语软字幕版</h3>
+          <p>中文字幕与日文字幕作为两条独立字幕轨封装，播放器内可自由切换，便于双语校对。</p>
+          <div class="param-meta">1080p · 双字幕轨 · 统一时间轴偏移校正</div>
+          <div class="param-actions">
+            <button class="mini-btn like-btn" data-count="154">赞 <span>154</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="param-card" data-cat="subtitle" data-key="硬字幕 字号 描边 日文假名">
+          <span class="tag">双语字幕</span>
+          <h3>硬字幕清晰度增强版</h3>
+          <p>针对旧片源字幕模糊问题，重新渲染字幕并加描边，提升日文假名与小字的辨识度。</p>
+          <div class="param-meta">1080p · 字幕重渲染 · 描边与阴影分离</div>
+          <div class="param-actions">
+            <button class="mini-btn like-btn" data-count="97">赞 <span>97</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+          </div>
+        </article>
+
+        <article class="param-card" data-cat="archive" data-key="中间码流 剪辑 无损 素材">
+          <span class="tag">归档留存</span>
+          <h3>剪辑中间码流版</h3>
+          <p>为后续剪辑预留空间，输出适合非线性编辑的中间格式，减少多次压缩带来的损失。</p>
+          <div class="param-meta">1080p · 低压缩中间格式 · 音画独立时间码</div>
+          <div class="param-actions">
+            <button class="mini-btn like-btn" data-count="61">赞 <span>61</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip" hidden>没有匹配到相关方案，请尝试其它关键词，例如“1080p”“字幕”“归档”。</p>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section class="section" id="compare">
+    <div class="wrap split">
+      <figure class="figure">
+        <img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=1200&q=80" alt="剪辑工作台上显示多条视频轨道与字幕轨道，用于中日高清转码前的轨道核对" loading="lazy">
+        <figcaption>转码前核对视频轨、音轨与中日字幕轨的排列顺序，减少封装错误。</figcaption>
+      </figure>
+      <div>
+        <div class="kicker">Compare</div>
+        <h2>输出格式与字幕方式的选择逻辑</h2>
+        <p>同一个片源，输出为哪种封装格式、字幕采用硬嵌还是软封，会直接决定后续的播放兼容性。中日高清转码mf建议先明确观看终端，再倒推参数，而不是先定码率再找播放器。</p>
+        <div class="grid g2" style="margin-top:1.2rem">
+          <article class="card">
+            <h3>硬字幕更适合</h3>
+            <p>字幕与画面合为一体，任何播放器都不会丢失字幕样式，适合多平台分发与短视频截取。</p>
+          </article>
+          <article class="card">
+            <h3>软字幕更适合</h3>
+            <p>字幕可开关可切换，适合中日双语校对、字幕翻译与后期修订，也便于制作多语言版本。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section class="section section-alt" id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Workflow</div>
+        <h2>从素材进来到成片交付的四个阶段</h2>
+        <p>流程化的意义在于把经验沉淀成可复用的步骤。中日高清转码mf把每次作业拆成四个阶段，每个阶段都有明确的检查点与交付物。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>素材登记</h3>
+          <p>记录片源来源、时长与字幕语言，明确目标分辨率与终端，避免中途变更需求。</p>
+        </article>
+        <article class="step">
+          <h3>时间轴对齐</h3>
+          <p>校正中日字幕的起始时间与帧率差异，处理片头片尾附加内容造成的时间偏移。</p>
+        </article>
+        <article class="step">
+          <h3>转码执行</h3>
+          <p>按选定方案执行高清转码，监控进度与资源占用，异常片段单独重跑。</p>
+        </article>
+        <article class="step">
+          <h3>成片校验</h3>
+          <p>抽帧检查画质，验证音画同步与字幕显示，确认后按命名规则归档交付。</p>
+        </article>
+      </div>
+      <div style="margin-top:1.6rem">
+        <p>在实际执行中，最常被忽略的是字幕的帧率换算。当片源为 23.976fps 而目标输出为 25fps 时，字幕时间点若不做同步换算，就会出现越往后偏移越明显的情况。中日高清转码mf把这一步固化在管线中，先做时间轴重算，再进入编码环节，从源头降低返工概率。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">FAQ</div>
+        <h2>中日高清转码mf常见问题</h2>
+        <p>以下问题来自日常作业中的高频疑问，点击问题即可展开查看解答。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么同样标注高清，转码后清晰度差异明显？</button>
+          <div class="faq-a"><p>关键在于源片码率与编码器设置。若源片本身码率偏低，强行输出高分辨率只会放大噪点。建议先做片源体检，再决定是否升采样，同时提高关键动作段落的比特预算。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">中日双语字幕能放在同一个文件里吗？</button>
+          <div class="faq-a"><p>可以。两条字幕轨分别标记语言后写入同一封装，播放器可自由切换。若是硬字幕，则需要在画面中控制两行字幕的行距与字号，避免遮挡画面主体。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">音轨应该直通还是重编码？</button>
+          <div class="faq-a"><p>若目标容器支持原始音轨格式且终端兼容，优先直通以保留原始音质；若需要统一声道布局或降低体积，再进行重编码，并注意采样率与声道的匹配。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">转码后出现音画不同步如何排查？</button>
+          <div class="faq-a"><p>先确认源片是否存在可变帧率，再检查字幕轨时间基准。多数不同步源于帧率换算未同步，重新统一时间轴后重跑一次转码通常即可解决。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>中日高清转码mf</h4>
+        <p>专注中日影视素材的高清转码与字幕编码方案，把片源检测、字幕同步与成片校验纳入同一条作业管线，帮助内容团队稳定交付可用成片。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#pipeline">转码管线</a></li>
+          <li><a href="#params">参数方案</a></li>
+          <li><a href="#compare">格式对照</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务范围</h4>
+        <ul>
+          <li><a href="#params">剧集译制转码</a></li>
+          <li><a href="#params">双语字幕封装</a></li>
+          <li><a href="#compare">归档母带处理</a></li>
+          <li><a href="#flow">成片抽检交付</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 中日高清转码mf · 高清转码与字幕编码参考站</span>
+      <span>更新时间：2026/12/24</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2000);
+  }
+
+  // 参数筛选 + 搜索
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#paramGrid .param-card');
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('paramSearch');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = (card.getAttribute('data-key') || '') + ' ' + card.textContent.toLowerCase();
+      var okCat = (activeCat === 'all') || (cat === activeCat);
+      var okKey = !q || key.toLowerCase().indexOf(q) > -1;
+      if(okCat && okKey){ card.style.display = ''; visible++; }
+      else { card.style.display = 'none'; }
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      activeCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞 & 收藏
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var span = btn.querySelector('span');
+    var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('is-liked');
+      span.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已点赞该方案' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('is-saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '方案已加入收藏' : '已移除收藏');
+    });
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 导航高亮
+  var navLinks = document.querySelectorAll('.site-nav a');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  function highlight(){
+    var y = window.scrollY + 120;
+    var current = 'top';
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= y) current = sec.id;
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href').slice(1);
+      a.classList.toggle('is-active', href === current);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('is-show', window.scrollY > 400);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
